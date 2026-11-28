@@ -19,7 +19,6 @@ const SYMPTOMS = {
 };
 
 const TREAT_ICON = { Medication: "💊", Injection: "💉", Surgery: "🔪" };
-const TREAT_COLOR = { Medication: "var(--med-dot)", Injection: "var(--inj-dot)", Surgery: "var(--sur-dot)" };
 
 // The main database: exactly the confirmed core symptoms. Do not add unverified ones here.
 const ILLNESSES = [
@@ -192,7 +191,7 @@ function renderResult() {
   }
 
   else if (r.status === "none") {
-    html = `<div class="dx-label">Result</div><div class="dx-name" style="font-size:1.25rem">No exact match – observe more symptoms</div>`;
+    html = `<div class="dx-label">Result</div><div class="dx-name dx-small">No exact match – observe more symptoms</div>`;
   }
 
   else if (r.status === "exact") {
@@ -206,7 +205,7 @@ function renderResult() {
       <div class="sym-list">${tags(ill.symptoms, "s-match")}</div>`;
     if (r.lookalikes.length) {
       html += `<div class="box box-alike"><strong>⚠️ Don't confuse it with:</strong>` +
-        r.lookalikes.map(x => `<div style="margin-top:6px">${x.other.icon} <strong>${x.other.name}</strong> (${badge(x.other.treatment)}) would have <strong>${joinNice(x.otherHas.map(label))}</strong>${x.thisHas.length ? `, not ${joinNice(x.thisHas.map(label))}` : ""}.</div>`).join("") +
+        r.lookalikes.map(x => `<div class="alike-line">${x.other.icon} <strong>${x.other.name}</strong> (${badge(x.other.treatment)}) would have <strong>${joinNice(x.otherHas.map(label))}</strong>${x.thisHas.length ? `, not ${joinNice(x.thisHas.map(label))}` : ""}.</div>`).join("") +
         `</div>`;
     }
     if (ill.id === "burnin") {
@@ -220,7 +219,7 @@ function renderResult() {
   else if (r.status === "possible") {
     const top = r.candidates.slice(0, 4);
     html = `<div class="dx-label">Not confirmed yet</div>
-      <div class="dx-name" style="font-size:1.2rem">${r.single ? "Possible matches – observe more symptoms" : (r.explainsAll ? "Possible matches – keep observing" : "No exact match – observe more symptoms")}</div>`;
+      <div class="dx-name dx-small">${r.single ? "Possible matches – observe more symptoms" : (r.explainsAll ? "Possible matches – keep observing" : "No exact match – observe more symptoms")}</div>`;
     if (!r.explainsAll) {
       html += `<div class="box box-warn">No single illness has <em>all</em> the symptoms you picked. Double-check what you saw. Pink tags below are symptoms that illness doesn't have.</div>`;
     }
@@ -228,12 +227,47 @@ function renderResult() {
       <div class="poss" data-testid="poss">
         <div class="poss-top"><span>${c.ill.icon} ${c.ill.name}</span><span class="if-confirmed">if confirmed: ${badge(c.ill.treatment)}</span></div>
         <div class="sym-list">${tags(c.matched, "s-match")}${tags(c.missing, "s-miss")}${tags(c.extra, "s-extra")}</div>
-        ${c.missing.length ? `<div class="muted" style="margin-top:4px">Look for: ${joinNice(c.missing.map(label))}</div>` : `<div class="muted" style="margin-top:4px">Has all its symptoms, but you also selected ${joinNice(c.extra.map(label))}.</div>`}
+        ${c.missing.length ? `<div class="muted">Look for: ${joinNice(c.missing.map(label))}</div>` : `<div class="muted">Has all its symptoms, but you also selected ${joinNice(c.extra.map(label))}.</div>`}
       </div>`).join("");
-    html += `<div class="muted" style="margin-top:10px"><span class="s-tag s-match">seen</span> <span class="s-tag s-miss">still to look for</span> <span class="s-tag s-extra">doesn't fit</span></div>`;
+    html += `<div class="muted legend"><span class="s-tag s-match">seen</span> <span class="s-tag s-miss">still to look for</span> <span class="s-tag s-extra">doesn't fit</span></div>`;
   }
 
   resultEl.innerHTML = html;
+  updateMiniResult(r);
+}
+
+/* =========================================================
+   PHONE RESULT BAR
+   On narrow screens the result card sits below the chips, so a
+   small bar at the bottom shows the current result while you tap.
+   ========================================================= */
+const miniEl = document.getElementById("miniResult");
+let chipsVisible = false, resultVisible = false, miniText = "";
+
+function updateMiniResult(r) {
+  if (r.status === "exact") miniText = `${r.illness.icon} ${r.illness.name} · ${TREAT_ICON[r.illness.treatment]} ${r.illness.treatment}`;
+  else if (r.status === "possible") miniText = r.explainsAll
+    ? `${r.candidates.length} possible ${r.candidates.length === 1 ? "match" : "matches"}`
+    : "No exact match yet";
+  else if (r.status === "none") miniText = "No exact match yet";
+  else miniText = "";
+  miniEl.innerHTML = miniText ? `<span class="mini-text">${miniText}</span><span class="mini-go">See result ↓</span>` : "";
+  syncMiniResult();
+}
+function syncMiniResult() {
+  miniEl.hidden = !(miniText && chipsVisible && !resultVisible);
+}
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.target === chipsEl) chipsVisible = e.isIntersecting;
+      // The result counts as "seen" once its top 120px are on screen.
+      if (e.target === resultEl) resultVisible = e.intersectionRect.height >= 120;
+    });
+    syncMiniResult();
+  }, { threshold: [0, .1, .2, .3, .4, .5, .6, .7, .8, .9, 1] });
+  io.observe(chipsEl);
+  io.observe(resultEl);
 }
 
 /* =========================================================
@@ -241,8 +275,8 @@ function renderResult() {
    ========================================================= */
 const gridEl = document.getElementById("illGrid");
 gridEl.innerHTML = ILLNESSES.map(ill => `
-  <article class="card ill" style="--accent:${TREAT_COLOR[ill.treatment]}" data-name="${ill.name.toLowerCase()}" data-treat="${ill.treatment}">
-    <h3><span class="icon">${ill.icon}</span>${ill.name}</h3>
+  <article class="card ill accent-${ill.treatment}" data-name="${ill.name.toLowerCase()}" data-treat="${ill.treatment}">
+    <h3><span class="icon" aria-hidden="true">${ill.icon}</span>${ill.name}</h3>
     <ul>${ill.symptoms.map(s => `<li>${SYMPTOMS[s].icon} ${label(s)}</li>`).join("")}</ul>
     ${badge(ill.treatment)}
     <div class="hint">💡 ${ill.hint}</div>
@@ -297,26 +331,39 @@ document.getElementById("signGrid").innerHTML = SIGNS.map(s => `
    ========================================================= */
 let currentLevel = 0;
 try { currentLevel = Number(localStorage.getItem("doctorLevel")) || 0; } catch (e) {}
-function renderCareer() {
-  document.getElementById("timeline").innerHTML = CAREER.map(l => l.stage
-    ? `<li class="stage">${l.stage}</li>`
-    : `<li class="lvl ${l.n === currentLevel ? "current" : ""}" data-n="${l.n}">
-        <div class="num">${l.n}</div>
-        <div class="body" role="button" tabindex="0" aria-label="Mark ${l.title} as my current level">
-          <div class="title"><span>${l.title}</span>${l.n === currentLevel ? `<span class="here">You're here</span>` : ""}</div>
-          <div class="task">🎯 ${l.task}</div>
-          ${l.unlock ? `<div class="unlock">🎁 ${l.unlock}</div>` : ""}
-        </div></li>`).join("");
-  document.querySelectorAll(".lvl .body").forEach(el => {
-    const pick = () => {
-      const n = Number(el.parentElement.dataset.n);
+// Group levels under their stage heading: each stage is a heading + its own <ol>,
+// so screen readers hear 10 levels, not 14 list items.
+function careerGroups() {
+  const groups = [];
+  CAREER.forEach(l => l.stage ? groups.push({ stage: l.stage, levels: [] }) : groups[groups.length - 1].levels.push(l));
+  return groups;
+}
+
+function renderCareer(focusN) {
+  const timelineEl = document.getElementById("timeline");
+  timelineEl.innerHTML = careerGroups().map(g => `
+    <h3 class="stage">${g.stage}</h3>
+    <ol class="levels" start="${g.levels[0].n}">${g.levels.map(l => {
+      const here = l.n === currentLevel;
+      return `<li class="lvl${here ? " current" : ""}" data-n="${l.n}">
+        <span class="num" aria-hidden="true">${l.n}</span>
+        <button class="body" type="button" aria-pressed="${here}">
+          <span class="title"><span><span class="visually-hidden">Level ${l.n}: </span>${l.title}</span>${here ? `<span class="here">You're here</span>` : ""}</span>
+          <span class="task"><span aria-hidden="true">🎯</span> ${l.task}</span>
+          ${l.unlock ? `<span class="unlock"><span aria-hidden="true">🎁</span> ${l.unlock}</span>` : ""}
+        </button></li>`;
+    }).join("")}</ol>`).join("");
+
+  timelineEl.querySelectorAll(".lvl .body").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const n = Number(btn.parentElement.dataset.n);
       currentLevel = currentLevel === n ? 0 : n;
       try { localStorage.setItem("doctorLevel", String(currentLevel)); } catch (e) {}
-      renderCareer();
-    };
-    el.addEventListener("click", pick);
-    el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+      renderCareer(n);
+    });
   });
+  // Re-rendering replaces the buttons, so put keyboard focus back where it was.
+  if (focusN) timelineEl.querySelector(`.lvl[data-n="${focusN}"] .body`).focus();
 }
 
 renderResult();

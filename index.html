@@ -23,20 +23,20 @@
         <p>Pick the symptoms you see, get the diagnosis and the treatment.</p>
       </div>
     </div>
-    <span class="pill">🩺 Get to Work expansion</span>
-    <span class="pill">✅ Checked against patches up to Nov 2026</span>
+    <span class="pill"><span aria-hidden="true">🩺</span> Get to Work expansion</span>
+    <span class="pill"><span aria-hidden="true">🗓️</span> Last checked Nov 2026</span>
   </div>
 </header>
 
 <nav class="sticky" aria-label="Sections">
   <div class="wrap">
-    <a href="#checker">🔍 Checker</a>
-    <a href="#illnesses">📋 Illnesses</a>
-    <a href="#lookalikes">⚠️ Look-alikes</a>
-    <a href="#tests">🩻 Tests</a>
-    <a href="#signs">👀 Signs</a>
-    <a href="#career">📈 Career</a>
-    <a href="#sources">📚 Sources</a>
+    <a href="#checker"><span aria-hidden="true">🔍</span> Checker</a>
+    <a href="#illnesses"><span aria-hidden="true">📋</span> Illnesses</a>
+    <a href="#lookalikes"><span aria-hidden="true">⚠️</span> Look-alikes</a>
+    <a href="#tests"><span aria-hidden="true">🩻</span> Tests</a>
+    <a href="#signs"><span aria-hidden="true">👀</span> Signs</a>
+    <a href="#career"><span aria-hidden="true">📈</span> Career</a>
+    <a href="#sources"><span aria-hidden="true">📚</span> Sources</a>
   </div>
 </nav>
 
@@ -46,7 +46,7 @@
      SECTION 1: SYMPTOM CHECKER
      ========================================================= -->
 <section id="checker">
-  <h2 class="section-title"><span class="emoji">🔍</span> Symptom Checker</h2>
+  <h2 class="section-title"><span class="emoji" aria-hidden="true">🔍</span> Symptom Checker</h2>
   <div class="checker">
     <div class="card">
       <strong>What do you see on the patient?</strong>
@@ -56,13 +56,14 @@
     </div>
     <div class="card result" id="result" aria-live="polite"></div>
   </div>
+  <a class="mini-result" id="miniResult" href="#result" hidden></a>
 </section>
 
 <!-- =========================================================
      SECTION 2: ALL EIGHT ILLNESSES
      ========================================================= -->
 <section id="illnesses">
-  <h2 class="section-title"><span class="emoji">📋</span> All Eight Illnesses</h2>
+  <h2 class="section-title"><span class="emoji" aria-hidden="true">📋</span> All Eight Illnesses</h2>
   <div class="toolbar">
     <input class="search" id="search" type="search" placeholder="Search by illness name…" aria-label="Search illnesses">
     <div role="group" aria-label="Filter by treatment" id="filters">
@@ -80,7 +81,7 @@
      SECTION 3: LOOK-ALIKES
      ========================================================= -->
 <section id="lookalikes">
-  <h2 class="section-title"><span class="emoji">⚠️</span> Watch Out! Similar Symptoms – Don't Mix These Up</h2>
+  <h2 class="section-title"><span class="emoji" aria-hidden="true">⚠️</span> Watch Out! Similar Symptoms – Don't Mix These Up</h2>
   <div class="card alike-intro">
     <strong>Most wrong diagnoses happen here.</strong> Each pair shares two symptoms. The third one decides it, and in two of the pairs it's the difference between a quick fix and surgery.
   </div>
@@ -91,7 +92,7 @@
      SECTION 4: DIAGNOSTIC TESTS
      ========================================================= -->
 <section id="tests">
-  <h2 class="section-title"><span class="emoji">🩻</span> Before Surgery – Run Additional Tests!</h2>
+  <h2 class="section-title"><span class="emoji" aria-hidden="true">🩻</span> Before Surgery – Run Additional Tests!</h2>
   <div class="card surgery-banner">
     <div class="big">Don't rush into surgery!</div>
     <div>Use an X-ray or treadmill test first when the diagnosis is uncertain.</div>
@@ -113,7 +114,7 @@
         <li><strong>X-Ray and Treadmill</strong>: under <em>Medical Referral</em>. Calibrate the X-ray first.</li>
         <li>Tests can fail, especially before level 7, and some need running twice.</li>
       </ul>
-      <p class="muted" style="margin:8px 0 0">Still relevant in the current game: no patch through November 2026 changed how tests work.</p>
+      <p class="muted note">Still relevant in the current game: no patch through November 2026 changed how tests work.</p>
     </div>
   </div>
 </section>
@@ -122,7 +123,7 @@
      SECTION 5: SYMPTOM SIGNS
      ========================================================= -->
 <section id="signs">
-  <h2 class="section-title"><span class="emoji">👀</span> How to Recognize Symptoms</h2>
+  <h2 class="section-title"><span class="emoji" aria-hidden="true">👀</span> How to Recognize Symptoms</h2>
   <div class="signs" id="signGrid"></div>
   <p class="muted">Tip: watch the patient at speed 1. Symptom animations often play while they idle or right after you talk to them.</p>
 </section>
@@ -131,17 +132,17 @@
      SECTION 6: CAREER PROGRESSION
      ========================================================= -->
 <section id="career">
-  <h2 class="section-title"><span class="emoji">📈</span> Doctor Career Progression</h2>
-  <p class="muted" style="margin-top:-6px">Click a level to mark where your Sim is now. It's saved in this browser.</p>
-  <ol class="timeline" id="timeline"></ol>
+  <h2 class="section-title"><span class="emoji" aria-hidden="true">📈</span> Doctor Career Progression</h2>
+  <p class="muted section-lead">Click a level to mark where your Sim is now. It's saved in this browser.</p>
+  <div class="timeline" id="timeline"></div>
 </section>
 
 <!-- =========================================================
      SECTION 7: REQUIREMENTS + SOURCES
      ========================================================= -->
 <section id="sources">
-  <h2 class="section-title"><span class="emoji">📚</span> Game Requirements &amp; Research</h2>
-  <div class="two" style="margin-top:0">
+  <h2 class="section-title"><span class="emoji" aria-hidden="true">📚</span> Game Requirements &amp; Research</h2>
+  <div class="two two-flush">
     <div class="card">
       <h3>Requirements</h3>
       <ul>
@@ -149,7 +150,7 @@
         <li>The Doctor career is an <strong>active career</strong>. Go to work with your Sim to treat patients yourself.</li>
         <li>No branches: one ladder of 10 levels.</li>
       </ul>
-      <h3 style="margin-top:14px">What recent patches changed</h3>
+      <h3 class="sub-head">What recent patches changed</h3>
       <ul>
         <li><span class="tag tag-conf">Confirmed</span><strong>June 30, 2026 patch</strong> (PC 1.125): fixed doctors being unable to interact with patients. A bug fix only, with no change to illnesses or treatments.</li>
         <li><span class="tag tag-comm">Not verified</span>A <strong>patch 1.129</strong> from Oct 27, 2026 exists, but I couldn't read its notes. No source reports doctor changes in it.</li>
@@ -166,7 +167,7 @@
       </ul>
     </div>
   </div>
-  <div class="card" style="margin-top:14px">
+  <div class="card spaced">
     <h3>Sources</h3>
     <ul class="sources">
       <li><a href="https://help.ea.com/en/articles/the-sims/the-sims-4/doctor-career/" target="_blank" rel="noopener">EA Help: The Sims 4 Careers, Doctor</a> (official level names, pay, promotion tasks)</li>
@@ -182,9 +183,9 @@
 
 <!-- How to use -->
 <section>
-  <div class="card" style="background:var(--cream)">
-    <h3>🌷 How to use this page</h3>
-    <ol style="margin:6px 0 0; padding-left:20px">
+  <div class="card card-cream">
+    <h3><span aria-hidden="true">🌷</span> How to use this page</h3>
+    <ol class="steps">
       <li>Keep it open beside the game. Watch your patient and tap each symptom in the <strong>Checker</strong>.</li>
       <li>A diagnosis appears only when all the main symptoms match. Until then you'll see <em>possible</em> illnesses and what to look for next.</li>
       <li>If the result is a surgery illness, check the look-alike note and run an X-ray or treadmill test first.</li>
