@@ -2,7 +2,7 @@
 
 An interactive symptom checker and cheat sheet for the **Doctor career** in *The Sims 4: Get to Work*. Keep it open beside the game, tap the symptoms your patient shows, and it tells you the diagnosis, the treatment and which look-alike illness to rule out first.
 
-**Live site:** https://irbala.github.io/sims4-doctor-cheatsheet/ (once GitHub Pages is turned on for this repo)
+**Website Link:** https://irbala.github.io/sims4-doctor-cheatsheet/ 
 
 | Desktop | Phone |
 |---|---|
